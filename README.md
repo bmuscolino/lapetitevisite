@@ -47,5 +47,11 @@ then open http://localhost:4010.
 
 ## Publish on GitHub Pages
 
-Push this folder to a GitHub repository and turn on Pages (Settings → Pages → deploy from the branch).
-GitHub's built-in Pages build uses its own Jekyll (3.x); these templates work with it too. To build with Jekyll 4 exactly as here, use a GitHub Actions Jekyll workflow instead. Set `url` (and `baseurl` if there is no custom domain) in `_config.yml`.
+The repo is `bmuscolino/lapetitevisite`. Every push to `main` builds the site with Jekyll 4.4 and
+publishes it, through the workflow in `.github/workflows/pages.yml`.
+
+One-time setup on GitHub: Settings → Pages → Source: **GitHub Actions**, and Custom domain:
+`lapetitevisite.com` (DNS at DreamHost: four A records to GitHub's Pages addresses, and `www` as a
+CNAME to `bmuscolino.github.io`). Tick "Enforce HTTPS" once the domain check passes.
+
+Build progress and errors show in the repo's **Actions** tab.

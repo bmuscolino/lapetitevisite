@@ -17,7 +17,7 @@ copyright:
 
 # Set these when the domain is ready (e.g. url: "https://lapetitevisite.com").
 # For a GitHub project page without a custom domain, baseurl is "/<repo-name>".
-url: ""
+url: "https://lapetitevisite.com"
 baseurl: ""
 
 # The house shown in the "À la une" spot on the home page (file name in _houses, without .md).
