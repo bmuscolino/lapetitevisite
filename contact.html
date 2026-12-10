@@ -38,8 +38,11 @@ body_class: contact
     <div class="sig">{{ site.tagline }}</div>
     <p class="lede">A question, an idea for a visite, or just a hello? Drop a little note in my mailbox.</p>
 
-    <!-- Not connected yet: submitting only shows the thank-you note (see assets/js/site.js). -->
-    <form class="note-form" id="note-form">
+    <!-- Not connected yet: submitting only shows the thank-you note (see assets/js/site.js).
+         While contact_form_open is false in _config.yml, the form is greyed out (and can't be used)
+         under a note sending people to Instagram. -->
+    <div class="form-wrap{% unless site.contact_form_open %} closed{% endunless %}">
+    <form class="note-form" id="note-form"{% unless site.contact_form_open %} inert aria-hidden="true"{% endunless %}>
       <fieldset class="chips">
         <legend>I'm writing about…</legend>
         <input type="radio" name="topic" id="t1" value="bonjour" checked><label for="t1">Bonjour</label>
@@ -54,6 +57,14 @@ body_class: contact
       <button class="send" type="submit">Post my note ✉</button>
       <p class="small">Notes are read by Angélique's dad first.</p>
     </form>
+    {% unless site.contact_form_open %}
+    <div class="closed-note">
+      <div class="k">Bientôt !</div>
+      <p>My mailbox opens soon. For now, say bonjour on Instagram.</p>
+      <a class="go" href="{{ site.contact_dm | default: site.social.instagram }}" target="_blank" rel="noopener">Message {{ site.social.handle }} →</a>
+    </div>
+    {% endunless %}
+    </div>
     <div class="thanks" id="thanks"><b>Merci !</b><span>Your note is in the mailbox.</span></div>
 
     <div class="elsewhere">{% for p in site.platforms %}{% assign link = site.social[p.key] %}{% if p.live != false and link and link != '' %}<a href="{{ link }}" target="_blank" rel="noopener">{{ p.label }}</a>{% else %}<span class="pending" data-tip="Coming soon">{{ p.label }}</span>{% endif %}{% endfor %}</div>

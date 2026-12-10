@@ -239,3 +239,22 @@ footer .follow a:hover { color:var(--red); }
 .pending[data-tip]:hover::after, .pending[data-tip]:focus::after {
   content:attr(data-tip); position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%);
   background:var(--ink); color:#fff; font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; white-space:nowrap; z-index:10; }
+
+/* Contact form closed for now (contact_form_open: false): greyed out under a note */
+.form-wrap { position:relative; }
+.form-wrap.closed .note-form { filter:grayscale(1); opacity:.4; pointer-events:none; user-select:none; }
+.closed-note { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-1.5deg); width:min(380px, 88%);
+  background:var(--paper); border-radius:22px; padding:26px 28px 28px; text-align:center;
+  box-shadow:0 0 0 6px rgba(242,182,198,.55), 0 24px 50px -20px rgba(43,43,51,.45); }
+.closed-note::before { content:""; position:absolute; top:-12px; left:50%; width:90px; height:24px; margin-left:-45px; background:rgba(239,192,74,.75); transform:rotate(-3deg); }
+.closed-note .k { font-family:Caveat, cursive; font-size:38px; color:var(--red); line-height:1; }
+.closed-note p { margin:8px 0 18px; line-height:1.5; color:#4b4741; }
+
+/* Top menu on small screens: keep the links on one line next to the name */
+nav .links { display:flex; align-items:center; white-space:nowrap; }
+@media (max-width:560px) {
+  nav { gap:12px; }
+  nav .mark { font-size:19px; line-height:1.15; }
+  nav .links a { margin-left:14px; }
+  nav .links a.btn { padding:8px 14px; }
+}
