@@ -12,7 +12,7 @@ image: /assets/images/houses/maison-bleue.jpg
 image_alt: "Painting of la maison bleue: a blue two-storey house with a pink door, a white porch and autumn trees"
 
 summary: My very first visite! Come inside the blue house where I used to live — built in 1880, with wide wood floors, a big garden and my old bedroom.
-coup_de_coeur: the covered patio
+coup_de_coeur: the little café patio
 
 # Devine le prix (leave price blank and the button says the price is coming soon)
 price: "$1,395,000"
@@ -47,6 +47,6 @@ rooms:
   - name: Upstairs
     text: three bedrooms, an office, and my old room
   - name: Outside
-    text: a big lawn, a deck, a terrace and the covered patio
+    text: a big lawn, a deck and the little café patio
 ---
 My very first visite! Come inside the blue house where I used to live — built in 1880, with wide wood floors, a big garden and my old bedroom. Best room in the house, I'm not biased.
