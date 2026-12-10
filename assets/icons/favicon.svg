@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- La Petite Visite tab icon: la maison bleue on a cream tile with a pink sun. -->
+  <rect width="64" height="64" rx="14" fill="#fffdf9"/>
+  <circle cx="47" cy="17" r="9" fill="#f2b6c6"/>
+  <rect x="39" y="12" width="5" height="10" fill="#b8323a" stroke="#2b2b33" stroke-width="1.6"/>
+  <path d="M10 30 L32 13 L54 30 Z" fill="#3b4258" stroke="#2b2b33" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="14" y="29" width="36" height="25" fill="#6f7fc4" stroke="#2b2b33" stroke-width="2.2"/>
+  <rect x="18" y="33" width="8" height="8" fill="#eef3f9" stroke="#2b2b33" stroke-width="1.4"/>
+  <rect x="38" y="33" width="8" height="8" fill="#eef3f9" stroke="#2b2b33" stroke-width="1.4"/>
+  <path d="M28 54 V45 a4 4 0 0 1 8 0 V54 Z" fill="#f2a7bd" stroke="#2b2b33" stroke-width="1.6"/>
+  <path d="M8 55 H56" stroke="#8fae8b" stroke-width="3" stroke-linecap="round"/>
+</svg>
