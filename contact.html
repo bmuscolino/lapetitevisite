@@ -1,0 +1,61 @@
+---
+title: Dites bonjour
+permalink: /contact/
+body_class: contact
+---
+<section class="contact-grid">
+  <!-- A painted red front door with a fanlight, a brass mailbox with a letter, a stoop and pink blossoms -->
+  <div class="door-art">
+    <svg viewBox="0 0 400 500" aria-hidden="true">
+      <g filter="url(#wash)">
+        <rect x="30" y="20" width="340" height="420" fill="#f2b6c6"/>
+        <path d="M110 170a90 90 0 0 1 180 0z" fill="#dfe9f3"/>
+        <rect x="110" y="170" width="180" height="270" fill="#fffdf9"/>
+        <rect x="130" y="180" width="140" height="260" fill="#b8323a"/>
+        <rect x="300" y="250" width="44" height="34" fill="#efc04a"/>
+        <rect x="70" y="440" width="260" height="16" fill="#cfc6bb"/><rect x="54" y="456" width="292" height="18" fill="#bdb3a7"/>
+        <circle cx="52" cy="410" r="30" fill="#f4bccb"/><circle cx="350" cy="414" r="26" fill="#f7cfd9"/>
+        <rect x="314" y="236" width="30" height="20" fill="#fffdf9" transform="rotate(-12 329 246)"/>
+      </g>
+      <g filter="url(#ink)" fill="none" stroke="#2b2b33" stroke-width="2.2">
+        <rect x="30" y="20" width="340" height="420"/>
+        <path d="M110 170a90 90 0 0 1 180 0z M200 80v90 M136 110l64 60 M264 110l-64 60"/>
+        <rect x="110" y="170" width="180" height="270"/><rect x="130" y="180" width="140" height="260"/>
+        <rect x="148" y="200" width="46" height="100"/><rect x="206" y="200" width="46" height="100"/><rect x="148" y="320" width="46" height="100"/><rect x="206" y="320" width="46" height="100"/>
+        <circle cx="252" cy="312" r="5" fill="#efc04a"/>
+        <rect x="300" y="250" width="44" height="34"/><path d="M306 264h32"/>
+        <rect x="314" y="236" width="30" height="20" transform="rotate(-12 329 246)"/><path d="M316 238l14 10 12-14" transform="rotate(-12 329 246)"/>
+        <path d="M70 440h260v16H70zM54 456h292v18H54z"/>
+        <text x="186" y="240" font-family="Playfair Display, serif" font-size="22" fill="#efc04a" stroke="none">12</text>
+      </g>
+    </svg>
+    <span class="signed">Angélique</span>
+  </div>
+
+  <div>
+    <div class="kicker">Contact</div>
+    <h1>Dites <em>bonjour</em></h1>
+    <div class="sig">{{ site.tagline }}</div>
+    <p class="lede">A question, an idea for a visite, or just a hello? Drop a little note in my mailbox.</p>
+
+    <!-- Not connected yet: submitting only shows the thank-you note (see assets/js/site.js). -->
+    <form class="note-form" id="note-form">
+      <fieldset class="chips">
+        <legend>I'm writing about…</legend>
+        <input type="radio" name="topic" id="t1" value="bonjour" checked><label for="t1">Bonjour</label>
+        <input type="radio" name="topic" id="t2" value="question"><label for="t2">A question</label>
+        <input type="radio" name="topic" id="t3" value="idea"><label for="t3">An idea</label>
+      </fieldset>
+      <div class="row">
+        <div class="f"><label for="n">My name</label><input id="n" name="name" required></div>
+        <div class="f"><label for="e">My email</label><input id="e" name="email" type="email" required></div>
+      </div>
+      <div class="f"><label for="m">My note</label><textarea id="m" name="message" required></textarea></div>
+      <button class="send" type="submit">Post my note ✉</button>
+      <p class="small">Notes are read by Angélique's dad first.</p>
+    </form>
+    <div class="thanks" id="thanks"><b>Merci !</b><span>Your note is in the mailbox.</span></div>
+
+    <div class="elsewhere">{% for p in site.platforms %}{% assign link = site.social[p.key] %}<a href="{% if link and link != '' %}{{ link }}{% else %}#{% endif %}"{% if link and link != '' %} target="_blank" rel="noopener"{% endif %}>{{ p.label }}</a>{% endfor %}</div>
+  </div>
+</section>

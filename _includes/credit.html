@@ -1,0 +1,3 @@
+{% comment %} Small "Listed by" link with the agent's headshot: pass slug=house.agent {% endcomment %}
+{% assign credit_agent = site.agents | where: "slug", include.slug | first %}
+{% if credit_agent %}<a class="credit" href="{{ credit_agent.url | relative_url }}"><img src="{{ credit_agent.photo | relative_url }}" alt=""><span>Listed by <b>{{ credit_agent.name }}</b> →</span></a>{% endif %}

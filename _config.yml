@@ -1,0 +1,72 @@
+# La Petite Visite avec Angélique — Jekyll site (GitHub Pages)
+#
+# Content lives in plain text files:
+#   _houses/<name>.md   one file per visite  -> page at /visites/<name>/
+#   _agents/<name>.md   one file per agent   -> page at /agents/<name>/
+# See README.md for how to add a house or an agent.
+
+title: La Petite Visite
+tagline: avec Angélique
+description: Home tours in Washington, DC with Angélique. This account is run by her dad.
+lang: en
+
+# Copyright notice shown on every page (see LICENSE).
+copyright:
+  owner: La Petite Visite
+  since: 2026
+
+# Set these when the domain is ready (e.g. url: "https://lapetitevisite.com").
+# For a GitHub project page without a custom domain, baseurl is "/<repo-name>".
+url: ""
+baseurl: ""
+
+# The house shown in the "À la une" spot on the home page (file name in _houses, without .md).
+featured_house: maison-bleue
+
+# How many "coming soon" cards to show after the real visites.
+coming_soon: 3
+
+# Where each episode can be watched, in the order the buttons appear.
+# Each house lists its own video links under `videos:` with these keys.
+platforms:
+  - key: instagram
+    label: Instagram
+  - key: tiktok
+    label: TikTok
+  - key: youtube
+    label: YouTube
+  - key: facebook
+    label: Facebook
+
+# The show's own profiles (footer, contact page, and episode buttons until an episode's own video link is added).
+social:
+  handle: "@lapetitevisite"
+  instagram: "https://www.instagram.com/lapetitevisite/"
+  tiktok: "https://www.tiktok.com/@lapetitevisite"
+  youtube: "https://www.youtube.com/@lapetitevisite"
+  facebook: "https://www.facebook.com/LaPetiteVisiteDC"
+
+collections:
+  houses:
+    output: true
+    permalink: /visites/:name/
+  agents:
+    output: true
+    permalink: /agents/:name/
+
+defaults:
+  - scope: { path: "", type: houses }
+    values: { layout: house }
+  - scope: { path: "", type: agents }
+    values: { layout: agent }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - mise.toml
+  - .bundle

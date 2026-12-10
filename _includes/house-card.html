@@ -1,0 +1,11 @@
+{% comment %} Episode card on the home page: pass house=... {% endcomment %}
+{% assign h = include.house %}
+<article class="ep"><div class="card">
+  <a class="art" href="{{ h.url | relative_url }}"><img src="{{ h.image | relative_url }}" alt="{{ h.image_alt | escape }}"><span class="n">{% include number.html n=h.number %}</span></a>
+  <h3><a href="{{ h.url | relative_url }}">{{ h.title }} →</a></h3>
+  <div class="meta">{% if h.address and h.address != "" %}{{ h.address | split: "," | first }} · {% endif %}{{ h.neighborhood | split: "," | first }}</div>
+  {% if h.coup_de_coeur %}<p class="coeur">coup de cœur : {{ h.coup_de_coeur }}</p>{% endif %}
+  {% include prix.html house=h %}
+  {% include credit.html slug=h.agent %}
+  {% include platforms.html videos=h.videos %}
+</div></article>

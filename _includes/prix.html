@@ -1,0 +1,2 @@
+{% comment %} Devine le prix: pass house=... {% endcomment %}
+<div class="prix"><button type="button">Devine le prix ?</button><div class="reveal">{% if include.house.price and include.house.price != "" %}<span class="amt">{{ include.house.price }}</span>{% if include.house.price_date %}<span class="when">listed {{ include.house.price_date }}</span>{% endif %}{% else %}<span class="when" style="margin:0">Le prix arrive bientôt…</span>{% endif %}</div></div>

@@ -1,0 +1,54 @@
+---
+title: Home tours in Washington, DC
+body_class: home
+---
+<header>
+  <div class="kicker">Home tours · Washington, DC</div>
+  <h1>La Petite <em>Visite</em></h1>
+  <div class="sig">{{ site.tagline }}</div>
+</header>
+
+<div class="painting"><svg id="scene" viewBox="0 0 1100 520" aria-hidden="true"></svg><span class="signed">Angélique</span></div>
+<p class="lede">I'm Angélique, I'm 11. I visit houses all over DC — painted rowhouses, tiny cottages, brand-new homes — and tell you my coup de cœur in each one.</p>
+
+{% comment %} À la une: the featured-house spot. Change featured_house in _config.yml to feature another visite. {% endcomment %}
+{% assign f = site.houses | where: "slug", site.featured_house | first %}
+{% if f %}
+<section class="feature">
+  <a class="pic" href="{{ f.url | relative_url }}"><img src="{{ f.image | relative_url }}" alt="{{ f.image_alt | escape }}"><span class="badge">À la une</span>{% include play.html %}</a>
+  <div class="txt">
+    <div class="k">{% include number.html n=f.number %}{% if f.badge %} · {{ f.badge | downcase }}{% endif %}</div>
+    <h2>{{ f.title_html | default: f.title }}</h2>
+    <div class="meta">{{ f.tagline }}{% if f.tagline and f.neighborhood %} · {% endif %}{{ f.neighborhood }}</div>
+    <p>{{ f.summary }}</p>
+    {% if f.coup_de_coeur %}<div class="coeur">mon coup de cœur : {{ f.coup_de_coeur }}</div>{% endif %}
+    <a class="go" href="{{ f.url | relative_url }}">See the house →</a>
+    {% include platforms.html videos=f.videos %}
+  </div>
+</section>
+{% endif %}
+
+<section class="how">
+  <div class="step">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wash)"><rect x="26" y="14" width="48" height="76" fill="#b8323a"/><rect x="34" y="24" width="32" height="66" fill="#24345f"/></g>
+      <g filter="url(#ink)" fill="none" stroke="#2b2b33" stroke-width="2"><rect x="26" y="14" width="48" height="76"/><path d="M34 90V40a16 16 0 0 1 32 0v50"/><circle cx="60" cy="62" r="2.5" fill="#efc04a"/><path d="M18 92h64"/></g></svg>
+    <div class="k">un</div><h3>Knock knock</h3><p>Every visite starts at the front door, with a bonjour.</p>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wash)"><rect x="18" y="22" width="64" height="56" fill="#dfe9f3"/><rect x="18" y="62" width="64" height="16" fill="#efc04a"/></g>
+      <g filter="url(#ink)" fill="none" stroke="#2b2b33" stroke-width="2"><rect x="18" y="22" width="64" height="56"/><path d="M50 22v56M18 50h64"/><path d="M12 84h76"/><path d="M28 16h44" stroke-width="3"/></g></svg>
+    <div class="k">deux</div><h3>Room by room</h3><p>I open every door and peek in every corner, so you see it all.</p>
+  </div>
+  <div class="step">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wash)"><path d="M50 84C22 64 14 48 14 36a18 18 0 0 1 36-6 18 18 0 0 1 36 6c0 12-8 28-36 48z" fill="#f2b6c6"/></g>
+      <g filter="url(#ink)" fill="none" stroke="#b8323a" stroke-width="2.5"><path d="M50 84C22 64 14 48 14 36a18 18 0 0 1 36-6 18 18 0 0 1 36 6c0 12-8 28-36 48z"/></g></svg>
+    <div class="k">trois</div><h3>Mon coup de cœur</h3><p>Every visite ends with my favourite thing in the house.</p>
+  </div>
+</section>
+
+<div class="list-head" id="visites"><h2>Les <em>visites</em></h2><span>Pick where to watch</span></div>
+<section class="eps">
+  {% assign houses = site.houses | sort: "number" %}
+  {% for house in houses %}{% include house-card.html house=house %}{% endfor %}
+  {% for i in (1..site.coming_soon) %}{% assign soon_n = houses.size | plus: i %}{% include soon-card.html n=soon_n i=forloop.index0 %}{% endfor %}
+</section>

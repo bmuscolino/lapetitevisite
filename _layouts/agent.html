@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{% comment %} One listing agent. All the content comes from the agent's file in _agents/. {% endcomment %}
+{% assign their_houses = site.houses | where: "agent", page.slug | sort: "number" %}
+{% assign first_name = page.name | split: " " | first %}
+{% capture mobile_tel %}+1{{ page.mobile | remove: " " | remove: "-" | remove: "." }}{% endcapture %}
+{% capture office_tel %}+1{{ page.office | remove: " " | remove: "-" | remove: "." }}{% endcapture %}
+{% assign site_label = page.website | remove: "https://" | remove: "http://" | remove: "www." %}
+
+{% if their_houses.size > 0 %}<a class="back" href="{{ their_houses.first.url | relative_url }}">← Back to {{ their_houses.first.title | downcase }}</a>{% else %}<a class="back" href="{{ '/' | relative_url }}#visites">← All the visites</a>{% endif %}
+
+<section class="profile">
+  <img class="photo" src="{{ page.photo | relative_url }}" alt="{{ page.name }}">
+  <div>
+    <div class="kicker">Listed by</div>
+    <h1>{{ page.name }}</h1>
+    {% if page.license %}<div class="lic">{{ page.license }}</div>{% endif %}
+    <div class="firm"><b>{{ page.brokerage }}</b>{% if page.team %}<br>{{ page.team }}{% endif %}</div>
+    <div class="actions">
+      {% if page.mobile %}<a href="tel:{{ mobile_tel }}">Call mobile</a>{% endif %}
+      {% if page.email %}<a class="alt" href="mailto:{{ page.email }}">Email {{ first_name }}</a>{% endif %}
+      {% if page.website %}<a class="alt" href="{{ page.website }}" target="_blank" rel="noopener">{{ site_label }} ↗</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="details">
+  <div class="box">
+    <h2>Contact</h2>
+    <dl>
+      {% if page.mobile %}<dt>Mobile</dt><dd><a href="tel:{{ mobile_tel }}">{{ page.mobile }}</a></dd>{% endif %}
+      {% if page.office %}<dt>Office</dt><dd><a href="tel:{{ office_tel }}">{{ page.office }}</a></dd>{% endif %}
+      {% if page.email %}<dt>Email</dt><dd><a href="mailto:{{ page.email }}">{{ page.email }}</a></dd>{% endif %}
+      {% if page.website %}<dt>Website</dt><dd><a href="{{ page.website }}" target="_blank" rel="noopener">{{ site_label }}</a></dd>{% endif %}
+    </dl>
+  </div>
+  {% if page.office_address %}
+  <div class="box">
+    <h2>Office</h2>
+    <address>{{ page.office_address | join: "<br>" }}</address>
+  </div>
+  {% endif %}
+</section>
+
+{% for h in their_houses %}
+<section class="visit">
+  <img src="{{ h.image | relative_url }}" alt="{{ h.image_alt | escape }}">
+  <div>
+    <div class="k">Featured in {% include number.html n=h.number %}</div>
+    <h3>{{ h.title_html | default: h.title }}</h3>
+    <p>{% if h.address and h.address != "" %}{{ h.address | split: "," | first }} · {% endif %}{{ h.neighborhood }}</p>
+    <a class="more" href="{{ h.url | relative_url }}">See the house →</a>
+  </div>
+</section>
+{% endfor %}
+
+<p class="note">La Petite Visite shows homes for fun. For questions about {% if their_houses.size == 1 %}this home{% else %}these homes{% endif %}, please contact {{ first_name }} directly.</p>

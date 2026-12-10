@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{% comment %} One visite. All the content comes from the house's file in _houses/. {% endcomment %}
+{% assign agent = site.agents | where: "slug", page.agent | first %}
+{% assign houses = site.houses | sort: "number" %}
+{% assign prev_n = page.number | minus: 1 %}{% assign next_n = page.number | plus: 1 %}
+{% assign prev = houses | where: "number", prev_n | first %}
+{% assign next = houses | where: "number", next_n | first %}
+
+<div class="crumbs"><a href="{{ '/' | relative_url }}#visites">Visites</a> / {% include number.html n=page.number %} · {{ page.title }}</div>
+
+<section class="house-hero">
+  <a class="pic" href="#watch"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">{% if page.badge %}<span class="badge">{{ page.badge }}</span>{% endif %}{% include play.html %}</a>
+  <div class="house-head">
+    <div>
+      <div class="k">{% include number.html n=page.number %}</div>
+      <h1>{{ page.title_html | default: page.title }}</h1>
+      <div class="meta">{{ page.tagline }}{% if page.tagline and page.neighborhood %} · {% endif %}{{ page.neighborhood }}</div>
+      {% if page.address and page.address != "" %}
+      <a class="addr" href="https://maps.google.com/?q={{ page.address | url_encode }}" target="_blank" rel="noopener">{% include pin.html %}{{ page.address }}</a>
+      {% endif %}
+      <div class="story">{{ content }}</div>
+      {% if page.coup_de_coeur %}<div class="coeur">mon coup de cœur : {{ page.coup_de_coeur }}</div>{% endif %}
+    </div>
+    <div class="watch" id="watch">
+      <h2>Watch the visite</h2>
+      {% include platforms.html videos=page.videos %}
+      {% include prix.html house=page %}
+    </div>
+  </div>
+</section>
+
+{% if page.facts or page.rooms %}
+<section class="house-grid">
+  {% if page.facts %}
+  <div class="box">
+    <h3>La maison en bref</h3>
+    <div class="facts">{% for fact in page.facts %}<div class="fact"><b>{{ fact.value }}</b><span>{{ fact.label }}</span></div>{% endfor %}</div>
+  </div>
+  {% endif %}
+  {% if page.rooms %}
+  <div class="box">
+    <h3>What I show you inside</h3>
+    <ul class="rooms">{% for room in page.rooms %}<li><i>{{ forloop.index }}</i><span><b>{{ room.name }}</b> — {{ room.text }}</span></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if agent %}
+<a class="agent-card" href="{{ agent.url | relative_url }}"><img src="{{ agent.photo | relative_url }}" alt="">
+  <span><small>Listed by</small><b>{{ agent.name }}</b><span class="firm">{{ agent.brokerage }}</span></span><span class="arr">Contact {{ agent.name | split: " " | first }} →</span></a>
+{% endif %}
+
+<div class="pager">
+  {% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>{% else %}<a href="{{ '/' | relative_url }}#visites">← All the visites</a>{% endif %}
+  {% if next %}<a href="{{ next.url | relative_url }}">{{ next.title }} →</a>{% else %}<span>Next visite: bientôt</span>{% endif %}
+</div>

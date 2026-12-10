@@ -1,0 +1,7 @@
+<nav>
+  <a class="mark" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <div class="links">
+    <a href="{{ '/' | relative_url }}#visites">Visites</a>
+    <a class="btn{% if page.url == '/contact/' %} on{% endif %}" href="{{ '/contact/' | relative_url }}">Bonjour</a>
+  </div>
+</nav>
