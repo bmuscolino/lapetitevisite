@@ -1,6 +1,6 @@
 {% assign this_year = site.time | date: "%Y" %}{% assign since_year = site.copyright.since | append: "" %}
 <footer>
-  <span class="follow">{% if site.social.instagram != "" %}<a href="{{ site.social.instagram }}" target="_blank" rel="noopener">{{ site.social.handle }}</a>{% else %}{{ site.social.handle }}{% endif %}{% for p in site.platforms %}{% assign link = site.social[p.key] %}{% if link and link != "" %} · <a href="{{ link }}" target="_blank" rel="noopener">{{ p.label }}</a>{% endif %}{% endfor %}</span>
+  <span class="follow">{% if site.social.instagram != "" %}<a href="{{ site.social.instagram }}" target="_blank" rel="noopener">{{ site.social.handle }}</a>{% else %}{{ site.social.handle }}{% endif %}{% for p in site.platforms %}{% assign link = site.social[p.key] %}{% if p.live != false and link and link != "" %} · <a href="{{ link }}" target="_blank" rel="noopener">{{ p.label }}</a>{% else %} · <span class="pending" data-tip="Coming soon">{{ p.label }}</span>{% endif %}{% endfor %}</span>
   <span>This account is run by Angélique's dad</span>
   <span class="copy">© {{ site.copyright.since }}{% if this_year != since_year %}–{{ this_year }}{% endif %} {{ site.copyright.owner }}. All rights reserved.</span>
 </footer>

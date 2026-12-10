@@ -56,6 +56,6 @@ body_class: contact
     </form>
     <div class="thanks" id="thanks"><b>Merci !</b><span>Your note is in the mailbox.</span></div>
 
-    <div class="elsewhere">{% for p in site.platforms %}{% assign link = site.social[p.key] %}<a href="{% if link and link != '' %}{{ link }}{% else %}#{% endif %}"{% if link and link != '' %} target="_blank" rel="noopener"{% endif %}>{{ p.label }}</a>{% endfor %}</div>
+    <div class="elsewhere">{% for p in site.platforms %}{% assign link = site.social[p.key] %}{% if p.live != false and link and link != '' %}<a href="{{ link }}" target="_blank" rel="noopener">{{ p.label }}</a>{% else %}<span class="pending" data-tip="Coming soon">{{ p.label }}</span>{% endif %}{% endfor %}</div>
   </div>
 </section>

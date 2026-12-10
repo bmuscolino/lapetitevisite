@@ -22,7 +22,7 @@ agent: jill-patel                # file name in _agents, without .md
 
 # Video links for this episode (leave blank until posted)
 videos:
-  instagram: ""
+  instagram: "https://www.instagram.com/reel/DgwQPdCOhra/"
   tiktok: ""
   youtube: ""
   facebook: ""

@@ -1,3 +1,4 @@
 {% comment %} Where to watch. Pass videos=house.videos: each button goes to that episode's video,
-   or to the show's profile on that platform (site.social) until the video link is added. {% endcomment %}
-<div class="plats">{% for p in site.platforms %}{% assign link = include.videos[p.key] %}{% if link == nil or link == "" %}{% assign link = site.social[p.key] %}{% endif %}{% if link and link != "" %}<a href="{{ link }}" target="_blank" rel="noopener">{{ p.label }}</a>{% else %}<a class="pending" href="#" title="Coming soon" aria-disabled="true">{{ p.label }}</a>{% endif %}{% endfor %}</div>
+   or to the show's profile on that platform (site.social) until the video link is added.
+   A platform with live: false in _config.yml is greyed out with a "Coming soon" note. {% endcomment %}
+<div class="plats">{% for p in site.platforms %}{% assign link = include.videos[p.key] %}{% if link == nil or link == "" %}{% assign link = site.social[p.key] %}{% endif %}{% if p.live != false and link and link != "" %}<a href="{{ link }}" target="_blank" rel="noopener">{{ p.label }}</a>{% else %}<span class="pending" data-tip="Coming soon" aria-disabled="true">{{ p.label }}</span>{% endif %}{% endfor %}</div>

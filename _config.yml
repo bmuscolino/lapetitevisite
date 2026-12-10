@@ -28,15 +28,20 @@ coming_soon: 3
 
 # Where each episode can be watched, in the order the buttons appear.
 # Each house lists its own video links under `videos:` with these keys.
+# live: false greys the platform out everywhere and shows "Coming soon" on hover.
 platforms:
   - key: instagram
     label: Instagram
+    live: true
   - key: tiktok
     label: TikTok
+    live: false
   - key: youtube
     label: YouTube
+    live: false
   - key: facebook
     label: Facebook
+    live: false
 
 # The show's own profiles (footer, contact page, and episode buttons until an episode's own video link is added).
 social:
