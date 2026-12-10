@@ -1,6 +1,6 @@
 ---
 # One listing agent. This file becomes the page /agents/jill-patel/.
-# Use the details exactly as the agent gave them (see realtor_info/input/agent.json).
+# Use the details exactly as the agent gave them (see petite-visite-studio/01-agents/001-jill-patel/from-agent.txt).
 name: Jill Patel
 title: Jill Patel
 license: Licensed in DC
